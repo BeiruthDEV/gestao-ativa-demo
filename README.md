@@ -1,8 +1,8 @@
 <div align="center">
 
-# Gestão Ativa
+# Zeno (Gestão Ativa)
 
-**SaaS de gestão financeira pessoal que transforma extratos bancários em visão, rotina e planejamento.**
+**SaaS de gestão financeira pessoal com IA que transforma extratos bancários em visão, planejamento, patrimônio e decisões melhores.**
 
 > Repositório público de demonstração visual e documentação do produto.  
 > O código-fonte completo, autenticação, backend, regras de parsing, integrações, credenciais e lógica proprietária permanecem privados.
@@ -22,12 +22,12 @@
 
 ## Sobre
 
-O **Gestão Ativa** ajuda pessoas a entenderem a vida financeira sem depender de planilhas manuais ou conexão direta com conta bancária. O usuário importa um extrato exportado pelo banco e o sistema organiza transações, categorias, recorrências, indicadores, metas e compromissos financeiros em uma experiência visual clara.
+O **Zeno** (antes Gestão Ativa) ajuda pessoas a entenderem a vida financeira sem depender de planilhas manuais ou conexão direta com conta bancária. O usuário importa um extrato exportado pelo banco e o sistema organiza transações, categorias, recorrências, indicadores, metas e compromissos financeiros em uma experiência visual clara.
 
 A versão atual do produto evoluiu para dois níveis:
 
 - **Free:** experiência essencial para importar extratos, visualizar dashboard, analisar categorias e consultar transações.
-- **Premium:** workspace completo com Home Premium, visão geral avançada, planejamento mensal, transações editáveis, metas, hábitos, agenda financeira, relatórios, exportações e o **Zeno**, assistente financeiro do Gestão Ativa.
+- **Premium:** workspace completo com visão geral avançada, planejamento mensal (Meu mês, entradas fixas, contas fixas, reservas e investimentos), transações com importação de extrato e histórico, **Patrimônio** (ativos, dívidas e saúde patrimonial) e o **Zeno**, assistente financeiro com IA que responde com base nos dados do próprio usuário.
 
 Este repositório existe para apresentar o produto publicamente com screenshots, documentação de stack e visão de arquitetura, sem expor nenhum código sensível.
 
@@ -37,9 +37,29 @@ Este repositório existe para apresentar o produto publicamente com screenshots,
 
 > Os screenshots usam dados de demonstração. Nenhum print deve conter e-mails reais, extratos reais, tokens, contas bancárias, endpoints privados ou informações de produção.
 
-### Home Premium
+### Premium: Visão geral
 
-![Home Premium](assets/home-premium.png)
+![Visão geral Premium com resumo financeiro, fluxo e insight do Zeno](assets/premium_visao_geral.png)
+
+### Premium: Transações
+
+![Transações Premium com importação de extrato, histórico e categorias mais movimentadas](assets/premium_transacoes.png)
+
+### Premium: Planejamento (Meu mês)
+
+![Planejamento mensal com disponível no mês, próximos compromissos e fluxo financeiro](assets/premium_planejamento.png)
+
+### Premium: Zeno, assistente financeiro
+
+![Zeno, assistente financeiro com atalhos e alertas de compromissos atrasados](assets/premium_zeno.png)
+
+### Premium: Patrimônio
+
+![Patrimônio com ativos, dívidas, evolução histórica e saúde patrimonial](assets/premium_patrimonio.png)
+
+---
+
+## Versão Free
 
 ### Dashboard Free: entradas, gastos e saldo
 
@@ -73,7 +93,7 @@ A experiência atual do Gestão Ativa segue uma estética premium, escura e de a
 - coral para gastos, alertas e saídas;
 - ciano para contas, informações neutras e dados de apoio;
 - dourado para metas, reservas e Premium;
-- roxo para investimentos e hábitos específicos;
+- roxo para patrimônio, bens e investimentos;
 - bordas finas, glow controlado e hierarquia visual limpa;
 - layouts densos o suficiente para trabalho real, sem perder leitura.
 
@@ -91,55 +111,35 @@ A experiência atual do Gestão Ativa segue uma estética premium, escura e de a
 | Detecção de recorrências | Sim | Sim |
 | Lista de transações | Sim | Sim, com filtros e edição |
 | Exportação | Simples | Avançada |
-| Home Premium | Não | Sim |
 | Visão Geral avançada | Não | Sim |
 | Planejamento mensal | Não | Sim |
-| Metas | Não | Sim |
-| Hábitos financeiros | Não | Sim |
-| Agenda financeira | Não | Sim |
-| Zeno | Não | Sim |
-| Relatórios avançados | Não | Sim |
+| Patrimônio (ativos, dívidas e saúde patrimonial) | Não | Sim |
+| Zeno (assistente com IA e Insights) | Não | Sim |
 | Histórico de uploads | Limitado | Completo |
 
 ---
 
 ## Módulos do Produto
 
-### Home Premium
-
-Central inicial do workspace Premium. Reúne boas-vindas, acesso rápido às áreas principais, resumo do plano e destaque para o Zeno.
-
 ### Visão Geral
 
-Dashboard avançado com saldo, entradas, gastos, economia, investimentos, evolução temporal, categorias, próximos vencimentos e insights do Zeno.
-
-### Planejamento
-
-Área de organização mensal para comparar previsto vs realizado, acompanhar entradas, gastos, contas fixas, reservas, investimentos e saldo final do mês.
+Resumo financeiro do período com saldo disponível, entradas, gastos e movimentações, fluxo financeiro diário, transações recentes, resumo do mês (maior categoria de gasto, entradas fixas, contas fixas, reservas e investimentos) e **Insight do Zeno**.
 
 ### Transações
 
-Tabela de movimentações com busca, filtros por tipo, origem e categoria, leitura visual por cores, edição e acompanhamento de lançamentos importados, manuais ou criados pelo Zeno.
+Lista de movimentações com busca, filtros por tipo, categoria e período, indicadores de entradas, saídas e saldo, categorias mais movimentadas, importação de extrato e histórico de importações.
 
-### Metas
+### Planejamento
 
-Controle de metas financeiras ou pessoais com progresso, prazo, valor-alvo, status e recomendações.
-
-### Hábitos
-
-Rotina de hábitos financeiros com check diário, grade de constância e cores individuais para cada hábito.
-
-### Agenda Financeira
-
-Calendário de vencimentos, contas, compromissos financeiros, filtros por tipo e marcação de eventos concluídos.
+Organização mensal em quatro abas: **Meu mês**, **Entradas fixas**, **Contas fixas** e **Reservas e investimentos**. Mostra o disponível no mês (saldo projetado), valor comprometido, reservado e investido, próximos compromissos com status de atraso, fluxo financeiro e planejamento por categoria.
 
 ### Zeno
 
-Assistente financeiro do Gestão Ativa. Na versão atual, o Zeno interpreta mensagens em linguagem natural, registra lançamentos e entrega orientações contextuais dentro do workspace Premium.
+Assistente financeiro com IA, em duas abas: **Assistente** e **Insights**. Responde com base nos dados do usuário (diagnóstico, simulação de compras, sugestões de melhoria, registro de gastos em linguagem natural) e detecta pontos de atenção, como compromissos atrasados. As análises são calculadas a partir dos lançamentos do usuário; nenhum número é estimado por IA.
 
-### Relatórios e Exportação
+### Patrimônio
 
-Exportação por período e geração de relatórios para análise, compartilhamento ou arquivamento.
+Visão consolidada de ativos, dívidas, reserva, poupança e investimentos, com evolução histórica, composição do patrimônio, diagnóstico de **saúde patrimonial** (liquidez, dívida/ativos, diversificação e concentração) e inventário financeiro com busca e filtros.
 
 ### Importação de Extratos
 
@@ -285,7 +285,11 @@ Estrutura atual dos assets públicos deste repositório:
 
 ```text
 assets/
-├── home-premium.png
+├── premium_visao_geral.png
+├── premium_transacoes.png
+├── premium_planejamento.png
+├── premium_zeno.png
+├── premium_patrimonio.png
 ├── dash_free_1.png
 ├── dash_free_2.png
 ├── dash_free_3.png
@@ -328,10 +332,10 @@ Todo conteúdo visual deve usar dados mockados.
 
 ## Roadmap Público
 
-- Atualizar screenshots com a experiência Premium atual.
-- Mostrar o fluxo completo de visão geral, planejamento, transações, hábitos, metas, agenda e Zeno.
+- Manter os screenshots alinhados à experiência Premium atual.
+- Mostrar o fluxo completo de visão geral, planejamento, transações, patrimônio e Zeno.
 - Evoluir a documentação visual conforme o produto real amadurecer.
-- Adicionar demonstrações da exportação e relatórios quando os prints estiverem prontos.
+- Adicionar demonstrações de exportação e relatórios quando estiverem prontos.
 - Documentar a evolução do app mobile em desenvolvimento com **React Native e Expo**.
 - Consolidar a experiência Premium mensal no estilo controle financeiro guiado.
 - Expandir a cobertura de importação e revisão de extratos no produto privado.
@@ -340,7 +344,7 @@ Todo conteúdo visual deve usar dados mockados.
 
 ## Mobile
 
-O app mobile do Gestão Ativa está em desenvolvimento com **React Native** e **Expo**. A proposta é levar a experiência principal de acompanhamento financeiro, Zeno, metas, hábitos e agenda para uma interface mobile nativa, mantendo o backend e a identidade do produto.
+O app mobile do Gestão Ativa está em desenvolvimento com **React Native** e **Expo**. A proposta é levar a experiência principal de acompanhamento financeiro, Zeno, planejamento e patrimônio para uma interface mobile nativa, mantendo o backend e a identidade do produto.
 
 ---
 
@@ -354,7 +358,7 @@ O código-fonte completo do produto real é privado.
 
 <div align="center">
 
-**Gestão Ativa** · Finanças pessoais com clareza, rotina e ação.
+**Zeno · Gestão Ativa** · Finanças pessoais com clareza, rotina e ação.
 
 [BeiruthDEV](https://github.com/BeiruthDEV)
 
