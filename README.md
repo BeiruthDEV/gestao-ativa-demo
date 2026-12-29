@@ -5,10 +5,10 @@
 </p>
 
 <p align="center">
-  <a href="#telas"><img src="docs/readme/nav-telas.svg" width="160" alt="Telas"></a>
-  <a href="#leitura"><img src="docs/readme/nav-leitura.svg" width="160" alt="Leitura"></a>
-  <a href="#planos"><img src="docs/readme/nav-planos.svg" width="160" alt="Planos"></a>
-  <a href="#stack"><img src="docs/readme/nav-stack.svg" width="160" alt="Stack"></a>
+  <a href="#telas"><img src="docs/readme/nav-telas.svg" width="150" alt="Telas"></a>
+  <a href="#leitura"><img src="docs/readme/nav-leitura.svg" width="150" alt="Leitura"></a>
+  <a href="#planos"><img src="docs/readme/nav-planos.svg" width="150" alt="Planos"></a>
+  <a href="#stack"><img src="docs/readme/nav-stack.svg" width="150" alt="Stack"></a>
 </p>
 
 O Zeno lê o extrato que você exporta do banco e separa cada lançamento por categoria. No Premium, ele também planeja o mês, acompanha o patrimônio e responde perguntas sobre os seus números. Ele trabalha com o arquivo e não pede a senha do banco.
