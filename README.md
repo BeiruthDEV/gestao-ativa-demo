@@ -120,7 +120,7 @@ flowchart TB
   U([Você]) --> N[Next.js<br>Free e Premium]
   N -->|proxy /api| F[FastAPI]
   F --> P[Leitura e<br>categorização]
-  P --> D[(SQLite)]
+  P --> D[(PostgreSQL)]
   F <--> S[Stripe]
 ```
 
@@ -129,7 +129,7 @@ flowchart TB
 | Interface | Next.js 16, React 19, TypeScript 5, Recharts, Framer Motion |
 | API | Python, FastAPI, Uvicorn, slowapi |
 | Leitura de extratos | pdfplumber, pandas, thefuzz |
-| Dados | SQLite |
+| Dados | PostgreSQL |
 | Assinaturas | Stripe |
 | Hospedagem | Vercel no frontend, Render no backend |
 
