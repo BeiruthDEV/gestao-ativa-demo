@@ -76,7 +76,7 @@ O banco escreve `CPA DEB VISA IFD*PEDIDO`. O Zeno mostra iFood Pedido, em Restau
 
 <img src="docs/readme/perguntar.svg" width="100%" alt="De 29 movimentações, 5 de mercado acendem e somam R$ 1.691,43.">
 
-Os valores vêm dos lançamentos da conta. Quando disponível, o modelo de linguagem ajuda a redigir a resposta.
+Os valores vêm dos lançamentos da conta. Quando disponível, o modelo de linguagem ajuda a redigir a resposta. [Veja como](#como-o-assistente-responde).
 
 ### 4. Planejar
 
@@ -113,6 +113,30 @@ O extrato em papel acompanha a página: primeiro cru, depois reescrito por categ
 
 <img src="docs/readme/landing-leitura.webp" width="100%" alt="Trecho da landing page com o título O Zeno lê linha por linha e o extrato reorganizado em Contas, Mercado, Transporte, Restaurantes e Saúde.">
 
+## Como o assistente responde
+
+Perguntas comuns são resolvidas por regras. Quando elas não bastam, entra o Claude, pela API da Anthropic, com chamada de função.
+
+```mermaid
+flowchart LR
+  Q([Pergunta]) --> R{Regras<br>resolvem?}
+  R -->|sim| A([Resposta])
+  R -->|não| M[Claude]
+  M -->|pede uma consulta| T[5 ferramentas<br>somente leitura]
+  T -->|SQL| D[(PostgreSQL)]
+  T -->|números prontos| M
+  M --> A
+```
+
+- **O modelo não faz conta.** Os totais saem de consultas ao banco. Ele escolhe a consulta e escreve a frase.
+- **O modelo não altera nada.** As ferramentas só leem: meses disponíveis, resumo do mês, gastos por categoria, maiores despesas e despesas recorrentes.
+- **O modelo não escolhe a conta.** O dono dos dados vem da sessão autenticada, nunca do texto da conversa.
+- **O extrato não vai no prompt.** Ele recebe totais, categorias e, só quando a pergunta pede, a descrição de alguns lançamentos.
+- **Descrição de lançamento é tratada como dado.** Quem envia um Pix escolhe o texto dele, e ali pode haver uma ordem para o modelo. Por isso o texto é limpo, encurtado e marcado como conteúdo de terceiros.
+- **O custo tem teto.** Há limite de consultas, de tamanho da resposta e de tempo por pergunta.
+
+A avaliação mede acerto numérico, valores inventados e resistência a prompt injection. Ela está pronta, mas ainda não foi rodada com o modelo real, então não há resultados para mostrar.
+
 ## Stack
 
 ```mermaid
@@ -130,6 +154,7 @@ flowchart TB
 | API | Python, FastAPI, Uvicorn, slowapi |
 | Leitura de extratos | pdfplumber, pandas, thefuzz |
 | Dados | PostgreSQL |
+| Assistente | Claude (API da Anthropic) |
 | Assinaturas | Stripe |
 | Hospedagem | Vercel no frontend, Render no backend |
 
