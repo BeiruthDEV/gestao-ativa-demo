@@ -156,7 +156,7 @@ flowchart TB
 | Dados | PostgreSQL |
 | Assistente | Claude (API da Anthropic) |
 | Assinaturas | Stripe |
-| Hospedagem | Vercel no frontend, Render no backend |
+| Hospedagem | Netlify no frontend, Render no backend |
 
 <details>
 <summary>O que tem neste repositório</summary>
